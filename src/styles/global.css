@@ -27,6 +27,7 @@ body {
   /* background-color: var(--stone-100); */
   overflow: hidden auto;
   font-family: "Playfair Display", serif;
+  padding: 0.5rem;
 }
 
 img {
