@@ -3,8 +3,8 @@
 @font-face {
   font-family: brittany;
   src:
-    url(../public/fonts/BrittanySignature.woff) format("woff"),
-    url(../public/fonts/BrittanySignature.ttf) format("truetype");
+    url(../../public/fonts/BrittanySignature.woff) format("woff"),
+    url(../../public/fonts/BrittanySignature.ttf) format("truetype");
 }
 
 :root {
@@ -20,6 +20,7 @@
 
 html {
   height: -webkit-fill-available;
+  font-size: 1rem;
 }
 
 body {

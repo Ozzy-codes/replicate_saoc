@@ -1,0 +1,65 @@
+---
+import SAOLogo from "../images/sage_and_oak_logo.png"
+import FbIcon from "../images/svgs/fbIcon.astro"
+import IgIcon from "../images/svgs/igIcon.astro"
+const email = "sageandoakcabin@gmail.com"
+const phoneNumber = "865-484-6066"
+---
+
+<footer>
+  <img id="logo" src={SAOLogo.src} alt="A triangle layered on top sage offset to the left"/>
+  <div class="list_spacing">
+    <p>
+    <a href="mailto:sageandoakcabin@gmail.com">
+      {email}
+    </a>
+    </p>
+    <p>
+    <a href="tel:+18654846066">
+      {phoneNumber}
+    </a>
+    </p>
+    <p id="icons">
+    <a href="https://www.facebook.com/sageandoakcabin" aria-label="Vist our facebook page">
+      <FbIcon />
+    </a>
+    <span>
+    &#xB7;
+    </span>
+    <a href="https://www.instagram.com/sageandoakcabin/" aria-label="Visit our instagram page">
+      <IgIcon />
+    </a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--logo-color);
+    color: white;
+    font-size:1.25rem;
+  }
+  div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  img[id="logo"]{
+    width: 50vw;
+  }
+  p[id="icons"] {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2rem;
+  }
+  span {
+    margin: 0 1rem;
+  }
+</style>
