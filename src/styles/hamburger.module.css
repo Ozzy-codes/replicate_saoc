@@ -47,3 +47,7 @@
 .bg_white {
   background: white;
 }
+
+.overflow_hidden {
+  overflow: hidden;
+}

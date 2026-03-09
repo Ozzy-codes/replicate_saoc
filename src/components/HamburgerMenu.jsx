@@ -3,7 +3,7 @@ import style from "../styles/hamburger.module.css"
 function HamburgerMenu(props) {
 
   const handleClick = () => {
-    document.body.classList.toggle("overflow-hidden")
+    document.body.classList.toggle(style.overflow_hidden)
     props.setIsOpen((prev) => !prev)
   }
 
