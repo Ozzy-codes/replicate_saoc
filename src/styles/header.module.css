@@ -1,0 +1,44 @@
+  .header,
+  .nav {
+    display: flex;
+    flex-direction: column;
+    transition: all;
+    transition-duration: 1000ms;
+  }
+
+  .div,
+  .nav {
+    padding: 2rem 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+  }
+
+  .div {
+    z-index: 10;
+    background: var(--logo-color);
+    color: white;
+  }
+
+  .nav {
+    position: fixed;
+    justify-content: space-evenly;
+    left: 100%;
+    opacity: 0;
+    visibility: hidden;
+    height: 100%;
+    width: 100%;
+    background: #F3F4F6;
+  }
+
+  .open {
+    left: 0;
+    opacity: 100;
+    visibility: visible;
+  }

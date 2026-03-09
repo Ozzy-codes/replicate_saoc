@@ -1,0 +1,49 @@
+.button {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  font-size: 1rem;
+}
+
+.bar_base {
+  width: 2.5rem;
+  height: .15rem;
+  display: block;
+  background-color: white;
+}
+
+.bar_x {
+  position: absolute;
+  transition: all;
+  transition-duration: 200ms;
+}
+
+.bar_top {
+  top: .5rem;
+}
+
+.bar_top_rotate {
+  top: 1rem;
+  transform: rotate(135deg);
+}
+
+.bar_bottom {
+  top: 1.5rem;
+}
+
+.bar_bottom_rotate {
+  top: 1rem;
+  transform: rotate(-135deg);
+}
+
+/* utilities */
+.bg_transparent {
+  background: transparent;
+}
+
+.bg_white {
+  background: white;
+}
