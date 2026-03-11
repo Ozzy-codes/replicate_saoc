@@ -2,56 +2,62 @@
 import "../styles/global.css"
 import BaseLayer from '../Layouts/BaseLayer.astro'
 const pageTitle = "Home page"
----
-<BaseLayer>
-<!-- <head> -->
-<!--   <title>Sage & Oak Cabin</title> -->
-<!-- </head> -->
 
-<!-- <body> -->
-<!--     <div className="flex flex-col"> -->
-<!--       <main className="flex flex-col "> -->
-<!--         WhiteTrimContainer lateralNTop -->
-<!--           <div className="flex flex-col items-center md:h-[600px] md:flex-row md:items-stretch"> -->
-<!--             <div className="p-4 flex flex-col justify-evenly"> -->
-<!--               <div className="flex flex-col"> -->
-                <h2 className="mx-4 mt-4 text-3xl">
-                  Luxury Cabin With Breathtaking Views
-                </h2>
-                <p className="m-4">
-                  Welcome to Sage + Oak Cabin, your very own secluded oasis with breathtaking views! This beautiful, custom-built 3000 sq foot cabin is nestled atop its own hill in the peaceful side of the Smokies, surrounded by the woods, giving you all of the privacy you will need for a relaxing retreat.
-                </p>
-              <!-- </div> -->
-              <!-- Link -->
-              <!--   to={"booking"} -->
-              <!--   className="mx-4" -->
-              <!--   Button -->
-              <!--     soft_corners -->
-              <!--     primary -->
-              <!--     className="w-full font-bold py-4 text-2xl" -->
-                  BOOK NOW
-          <!--       Button -->
-          <!--     Link -->
-          <!--   </div> -->
-          <!--   <img src={} alt="Testing Img" className="w-full md:w-[60%] pt-4 md:pt-0" /> -->
-          <!-- </div> -->
-        <!-- WhiteTrimContainer -->
-        <!-- WhiteTrimContainer lateralNTop -->
-        <!--   <div className="flex flex-col-reverse items-center md:h-[600px] md:flex-row md:items-stretch"> -->
-        <!--     <img src={} alt="Testing Img" className="w-full object-contain md:w-[60%] pt-4 md:pt-0"/> -->
-            <div className="p-4">
-              FeatureAccordion
-            </div>
-<!--           </div> -->
-<!--         WhiteTrimContainer -->
-<!--       </main> -->
-<!--       WhiteTrimContainer lateralNTop -->
-<!--         GoogleMap -->
-<!--       WhiteTrimContainer -->
-<!--     </div> -->
-<!-- </body> -->
+const response = await fetch(`${import.meta.env.STRAPI_URL}/api/home-pages?populate=*`);
+const { data } = await response.json();
+const {Header, SecondPhoto, ThirdPhoto} = data[0]
+---
+<BaseLayer pageTitle={pageTitle}>
+  <!-- <head> -->
+  <!--   <title>Sage & Oak Cabin</title> -->
+  <!-- </head> -->
+
+  <!-- <body> -->
+  <!--     <div className="flex flex-col"> -->
+  <!--       <main className="flex flex-col "> -->
+  <!--         WhiteTrimContainer lateralNTop -->
+  <!--           <div className="flex flex-col items-center md:h-[600px] md:flex-row md:items-stretch"> -->
+  <!--             <div className="p-4 flex flex-col justify-evenly"> -->
+  <!--               <div className="flex flex-col"> -->
+  <img src={`${import.meta.env.STRAPI_URL}${Header.url}`} alt={Header.alternativeText} />
+  <h2 className="mx-4 mt-4 text-3xl">
+    Luxury Cabin With Breathtaking Views
+  </h2>
+  <p className="m-4">
+    Welcome to Sage + Oak Cabin, your very own secluded oasis with breathtaking views! This beautiful, custom-built 3000 sq foot cabin is nestled atop its own hill in the peaceful side of the Smokies, surrounded by the woods, giving you all of the privacy you will need for a relaxing retreat.
+  </p>
+  <!-- </div> -->
+  <!-- Link -->
+  <!--   to={"booking"} -->
+  <!--   className="mx-4" -->
+  <!--   Button -->
+  <!--     soft_corners -->
+  <!--     primary -->
+  <!--     className="w-full font-bold py-4 text-2xl" -->
+  BOOK NOW
+  <!--       Button -->
+  <!--     Link -->
+  <!--   </div> -->
+  <!--   <img src={} alt="Testing Img" className="w-full md:w-[60%] pt-4 md:pt-0" /> -->
+  <!-- </div> -->
+  <!-- WhiteTrimContainer -->
+  <img src={`${import.meta.env.STRAPI_URL}${SecondPhoto.url}`} alt={SecondPhoto.alternativeText} />
+  <div className="p-4">
+    FeatureAccordion
+  </div>
+  <img src={`${import.meta.env.STRAPI_URL}${ThirdPhoto.url}`} alt={ThirdPhoto.alternativeText} />
+  <!--         GoogleMap -->
+  <!--     </div> -->
+  <!-- </body> -->
 
 </BaseLayer>
+
+<style>
+img {
+  padding: .5rem 0;
+}
+</style>
+
   <script>
     document.addEventListener("scroll", function () {
       const bodyHeight = document.body.scrollHeight;
@@ -97,4 +103,3 @@ const pageTitle = "Home page"
     };
   </script>
     <script src="https://storage.googleapis.com/frontend_media/embedded-chat/loaderWidget.js"/>
-</html>
