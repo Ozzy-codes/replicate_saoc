@@ -1,9 +1,15 @@
 ---
 import "../styles/global.css"
 import BaseLayer from '../Layouts/BaseLayer.astro'
+import GoogleMap from '../components/GoogleMap.astro'
 const pageTitle = "Home page"
 
-const response = await fetch(`${import.meta.env.STRAPI_URL}/api/home-pages?populate=*`);
+const fetchOptions = {
+  headers: {
+    'Authorization': `Bearer ${import.meta.env.API_TOKEN}`,
+  }
+};
+const response = await fetch(`${import.meta.env.STRAPI_URL}/api/home-pages?populate=*`, fetchOptions);
 const { data } = await response.json();
 const {Header, SecondPhoto, ThirdPhoto} = data[0]
 ---
@@ -46,6 +52,7 @@ const {Header, SecondPhoto, ThirdPhoto} = data[0]
     FeatureAccordion
   </div>
   <img src={`${import.meta.env.STRAPI_URL}${ThirdPhoto.url}`} alt={ThirdPhoto.alternativeText} />
+  <GoogleMap />
   <!--         GoogleMap -->
   <!--     </div> -->
   <!-- </body> -->

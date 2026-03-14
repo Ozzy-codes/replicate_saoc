@@ -1,6 +1,9 @@
 ---
 import BaseLayer from "../Layouts/BaseLayer.astro"
 const pageTitle= "Gallery"
+import PhotoPage from "../components/photoPage.jsx"
 ---
 <BaseLayer pageTitle={pageTitle}>
+  <h1>{pageTitle}</h1>
+  <PhotoPage client:load/>
 </BaseLayer>
