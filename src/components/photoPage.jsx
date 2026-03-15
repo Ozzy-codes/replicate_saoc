@@ -1,5 +1,6 @@
 import { createSignal, createResource, } from "solid-js"
 import style from "../styles/photoPage.module.css"
+import Modal from "./Modal";
 
 const url = `${import.meta.env.STRAPI_URL}/api/gallery-photos?populate=*`
 
@@ -113,7 +114,7 @@ const PhotoPage = () => {
           </div>
         </div>
       </div>
-      {showModal && <div>modal</div>}
+      {showModal() && <Modal />}
     </div>
   )
 }
