@@ -1,4 +1,5 @@
 import { createSignal, createResource, } from "solid-js"
+import style from "../styles/photoPage.module.css"
 
 const url = `${import.meta.env.STRAPI_URL}/api/gallery-photos?populate=*`
 
@@ -69,37 +70,33 @@ const PhotoPage = () => {
     if (index % 2 === 0) {
       imgList1.push(
         <button
-          class="relative "
+          class={style.button}
           key={index}
           onClick={() => handleClick(index)}
         >
           <img
             src={`${import.meta.env.STRAPI_URL}${url}`}
             alt={alternativeText}
-            onLoad={setLoadTrue}
             width={width}
             height={height}
-            class="w-full"
+            class={style.img}
           />
-          loadingContent
         </button>
       )
     } else {
       imgList2.push(
         <button
-          class="relative "
+          class={style.button}
           key={index}
           onClick={() => handleClick(index)}
         >
           <img
             src={`${import.meta.env.STRAPI_URL}${url}`}
             alt={alternativeText}
-            onLoad={setLoadTrue}
             width={width}
             height={height}
-            class="w-full"
+            class={style.img}
           />
-          loadingContent
         </button>
       )
     }
@@ -107,11 +104,11 @@ const PhotoPage = () => {
   return (
     <div>
       <div class="p-4 bg-white ">
-        <div class="flex gap-1.5 justify-between">
-          <div class="flex gap-1.5 flex-col w-full ">
+        <div class={style.column_container}>
+          <div class={style.column}>
             {imgList1}
           </div>
-          <div class="flex gap-1.5 flex-col w-full ">
+          <div class={style.column}>
             {imgList2}
           </div>
         </div>
