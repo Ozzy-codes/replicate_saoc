@@ -1,0 +1,16 @@
+---
+import BaseLayer from "../Layouts/BaseLayer.astro"
+const pageTitle= "Book Now/ Inquiry"
+import PhotoPage from "../components/photoPage.jsx"
+---
+<BaseLayer pageTitle={pageTitle}>
+  <h1>{pageTitle}</h1>
+  <div
+    class="ownerrez-widget"
+    data-propertyid="ad27789d5c644113b84e38dea08436de"
+    data-widget-type="Booking/Inquiry"
+    data-widgetid="afd5ae158721478f8a231d1f1bf4124d"
+  />
+</BaseLayer>
+
+<script is:inline src="https://app.ownerrez.com/widget.js"></script>

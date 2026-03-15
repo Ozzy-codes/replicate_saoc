@@ -1,0 +1,16 @@
+---
+import BaseLayer from "../Layouts/BaseLayer.astro"
+const pageTitle= "Reviews"
+import PhotoPage from "../components/photoPage.jsx"
+---
+<BaseLayer pageTitle={pageTitle}>
+  <h1>{pageTitle}</h1>
+  <div
+    class="ownerrez-widget"
+    data-propertyid="ad27789d5c644113b84e38dea08436de"
+    data-widget-type="Reviews"
+    data-widgetid="8a125fd30fad44ef8ae744fa28121db2"
+  />
+</BaseLayer>
+
+<script is:inline src="https://app.ownerrez.com/widget.js"></script>

@@ -26,4 +26,49 @@ const {pageTitle} = Astro.props
     <script>
     </script>
   </body>
+
+<script is:inline>
+document.addEventListener("scroll", function () {
+  const bodyHeight = document.body.scrollHeight;
+  const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+  const TenPercentScroll = bodyHeight * 0.10;
+  const hostbuddyMiniButton = document.querySelector("#embeddabuddy-widget-button")
+
+  if (scrollPosition >= TenPercentScroll) {
+    hostbuddyMiniButton.classList.add("hostBuddyTextRemove")
+  } else {
+    if (hostbuddyMiniButton.classList.contains("hostBuddyTextRemove")) {
+      hostbuddyMiniButton.classList.remove("hostBuddyTextRemove")
+    }
+  }
+});
+window.chatWidgetOptions = {
+  chatbot_key: '2e2cc503b2d8', // This is the chatbot key for your selected property
+
+  // Widget appearance
+  buttonImg: 'https://hostbuddylb.com/logo/logoNoText.webp',  // Optional
+  buttonBackgroundColor: '#222222',
+  buttonTextColor: '#ffffff',
+  buttonText: 'Chat with us',
+  headerText: 'Chat with our AI assistant',
+
+  // Window dimensions when opened
+  width: '400px',
+  height: '800px',
+
+  // Chat window customization
+  userMsgBubbleColor: '#0084ff',
+  userMsgTextColor: '#ffffff',
+  botMsgBubbleColor: '#ffffff',
+  botMsgTextColor: '#000000',
+  chatWindowBackgroundColor: '#222222',
+  inputBoxBackgroundColor: '#ffffff',
+  inputBarTextColor: '#000000',
+  sendButtonColor: 'var(--logo-color)',
+  sendButtonTextColor: '#ffffff',
+  chatWindowHeaderBackground: 'var(--logo-color)',
+  chatWindowHeaderTextColor: '#ffffff',
+  bot_img: 'https://hostbuddylb.com/logo/logoNoText.webp'  // Optional
+};
+</script>
 </html>

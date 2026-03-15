@@ -1,0 +1,16 @@
+---
+import BaseLayer from "../Layouts/BaseLayer.astro"
+const pageTitle= "Availability"
+import PhotoPage from "../components/photoPage.jsx"
+---
+<BaseLayer pageTitle={pageTitle}>
+  <h1>{pageTitle}</h1>
+  <div
+    class="ownerrez-widget"
+    data-propertyid="ad27789d5c644113b84e38dea08436de"
+    data-widget-type="Multiple Month Calendar"
+    data-widgetid="cc1543b3f17d4a48bfbe78eeb50ead8b"
+  />
+</BaseLayer>
+
+<script is:inline src="https://app.ownerrez.com/widget.js"></script>
