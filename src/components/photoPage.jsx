@@ -1,41 +1,16 @@
-import { createSignal, createResource, } from "solid-js"
+import { createSignal, Show, } from "solid-js"
 import style from "../styles/photoPage.module.css"
 import Modal from "./Modal";
 
-const url = `${import.meta.env.STRAPI_URL}/api/gallery-photos?populate=*`
-
-const fetchOptions = {
-  headers: {
-    'Authorization': `Bearer ${import.meta.env.API_TOKEN}`,
-  }
-};
-
-async function fetchPictures() {
-  try {
-    const response = await fetch(url, fetchOptions);
-    if (!response.ok) {
-      throw new Error(`Response status: ${response.status}`);
-    }
-
-    const result = await response.json();
-    console.log(result.data[0].library);
-    return result
-  } catch (error) {
-    console.error(error.message);
-  }
-}
-
-const PhotoPage = () => {
+// TODO: properly display the photo modal
+const PhotoPage = (props) => {
   const [showModal, setShowModal] = createSignal(false)
-  const [imgIndex, setImgIndex] = createSignal(-1)
-  const [data] = createResource(fetchPictures)
-  const Library = data.latest && data().data[0].library
+  const [imgIndex, setImgIndex] = createSignal(0)
+  const [library, setLibrary] = createSignal([])
 
-  // useEffect(() => {
-  //   window.scrollTo(0, 0)
-  // }, [])
-
+  props.library_trim ? setLibrary(props.library_trim) : ""
   const findImgIndex = (index) => {
+    console.log("findImgIndex triggered")
     setImgIndex(index)
     setShowModal(true)
   }
@@ -49,20 +24,12 @@ const PhotoPage = () => {
     setShowModal(false)
   }
 
-  // const modal = (
-  //   <Modal
-  //     imgIndex={imgIndex}
-  //     nextImg={incrementIndex}
-  //     previousImg={decrementIndex}
-  //     onClose={handleClose}
-  //     listOfImgs={testImgs}
-  //   />
-  // )
-  const imgArray = Library
+  const imgArray = library()
   const imgList1 = []
   const imgList2 = []
 
   const handleClick = (index) => {
+    console.log("I'm clicked!")
     findImgIndex(index)
   }
 
@@ -114,7 +81,15 @@ const PhotoPage = () => {
           </div>
         </div>
       </div>
-      {showModal() && <Modal />}
+      <Show when={showModal()}>
+        <Modal
+          imgIndex={imgIndex()}
+          nextImg={incrementIndex}
+          previousImg={decrementIndex}
+          onClose={handleClose}
+          listOfImgs={library()}
+        />
+      </Show>
     </div>
   )
 }
