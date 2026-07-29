@@ -2,7 +2,6 @@ import { createSignal, Show, } from "solid-js"
 import style from "../styles/photoPage.module.css"
 import Modal from "./Modal";
 
-// TODO: properly display the photo modal
 const PhotoPage = (props) => {
   const [showModal, setShowModal] = createSignal(false)
   const [imgIndex, setImgIndex] = createSignal(0)
