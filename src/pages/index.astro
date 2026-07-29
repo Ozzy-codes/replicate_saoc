@@ -9,7 +9,7 @@ const fetchOptions = {
     'Authorization': `Bearer ${import.meta.env.API_TOKEN}`,
   }
 };
-const response = await fetch(`${import.meta.env.STRAPI_URL}/api/home-pages?populate=*`, fetchOptions);
+const response = await fetch(`${import.meta.env.PUBLIC_STRAPI_URL}/api/home-pages?populate=*`, fetchOptions);
 const { data } = await response.json();
 const {Header, SecondPhoto, ThirdPhoto} = data[0]
 ---
@@ -25,7 +25,7 @@ const {Header, SecondPhoto, ThirdPhoto} = data[0]
   <!--           <div className="flex flex-col items-center md:h-[600px] md:flex-row md:items-stretch"> -->
   <!--             <div className="p-4 flex flex-col justify-evenly"> -->
   <!--               <div className="flex flex-col"> -->
-  <img src={`${import.meta.env.STRAPI_URL}${Header.url}`} alt={Header.alternativeText} />
+  <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${Header.url}`} alt={Header.alternativeText} />
   <h2 className="mx-4 mt-4 text-3xl">
     Luxury Cabin With Breathtaking Views
   </h2>
@@ -47,11 +47,11 @@ const {Header, SecondPhoto, ThirdPhoto} = data[0]
   <!--   <img src={} alt="Testing Img" className="w-full md:w-[60%] pt-4 md:pt-0" /> -->
   <!-- </div> -->
   <!-- WhiteTrimContainer -->
-  <img src={`${import.meta.env.STRAPI_URL}${SecondPhoto.url}`} alt={SecondPhoto.alternativeText} />
+  <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${SecondPhoto.url}`} alt={SecondPhoto.alternativeText} />
   <div className="p-4">
     FeatureAccordion
   </div>
-  <img src={`${import.meta.env.STRAPI_URL}${ThirdPhoto.url}`} alt={ThirdPhoto.alternativeText} />
+  <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${ThirdPhoto.url}`} alt={ThirdPhoto.alternativeText} />
   <GoogleMap />
   <!--         GoogleMap -->
   <!--     </div> -->

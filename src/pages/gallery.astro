@@ -3,7 +3,7 @@ import BaseLayer from "../Layouts/BaseLayer.astro"
 const pageTitle= "Gallery"
 import PhotoPage from "../components/photoPage.jsx"
 
-const url = `${import.meta.env.STRAPI_URL}/api/gallery-photos?populate=*`
+const url = `${import.meta.env.PUBLIC_STRAPI_URL}/api/gallery-photos?populate=*`
 
 const fetchOptions = {
   headers: {

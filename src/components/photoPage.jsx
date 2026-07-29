@@ -43,7 +43,7 @@ const PhotoPage = (props) => {
           onClick={() => handleClick(index)}
         >
           <img
-            src={`${import.meta.env.STRAPI_URL}${url}`}
+            src={`${import.meta.env.PUBLIC_STRAPI_URL}${url}`}
             alt={alternativeText}
             width={width}
             height={height}
@@ -59,7 +59,7 @@ const PhotoPage = (props) => {
           onClick={() => handleClick(index)}
         >
           <img
-            src={`${import.meta.env.STRAPI_URL}${url}`}
+            src={`${import.meta.env.PUBLIC_STRAPI_URL}${url}`}
             alt={alternativeText}
             width={width}
             height={height}
