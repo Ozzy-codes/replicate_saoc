@@ -1,22 +1,40 @@
-import { createSignal } from "solid-js"
+import { createEffect, createSignal } from "solid-js"
 import style from "../styles/Modal.module.css"
 
 function Modal(props) {
   const [disablePreviousBtn, setdisablePreviousBtn] = createSignal(false)
   const [disableNextBtn, setdisableNextBtn] = createSignal(false)
-  console.log(props.listOfImgs)
+  const previousBtnOpacity = () => (disablePreviousBtn() ? `${style.btn} ${style.previousButton} ${style.opacity20}` : `${style.btn} ${style.previousButton}`)
+
+  createEffect(() => {
+    if (props.imgIndex < 1) {
+      setdisablePreviousBtn(true)
+    }
+    else if (props.imgIndex < props.listOfImgs.length - 1) {
+      setdisablePreviousBtn(false)
+      setdisableNextBtn(false)
+    }
+    else {
+      setdisableNextBtn(true)
+    }
+  })
+
+  const handleBackgroundClose = (e) => {
+    if (e.target !== e.currentTarget) return;
+    props.onClose()
+  }
 
   return (
-    <div onClick={() => props.onClose()} class={style.modal}>
+    <div onClick={handleBackgroundClose} class={style.modal}>
       <button
         disabled={disablePreviousBtn()}
-        class={`${style.btn} ${style.previousButton} ${(disablePreviousBtn() ? "opacity-20" : "")}`}
+        class={previousBtnOpacity()}
         onClick={() => props.previousImg()}>
         <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 320 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"></path></svg>
       </button>
       <button
         disabled={disableNextBtn()}
-        class={`${style.btn} ${style.nextButton} ${(disableNextBtn() ? "opacity-20" : "")}`}
+        class={`${style.btn} ${style.nextButton} ${(disableNextBtn() ? `${style.opacity20}` : "")}`}
         onClick={props.nextImg}>
         <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 320 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"></path></svg>
       </button>
@@ -32,7 +50,9 @@ function Modal(props) {
         <button
           id="modalButton"
           disabled={disableNextBtn()}
-          onClick={() => props.nextImg()}
+          onClick={() => {
+            props.nextImg()
+          }}
           class={
             (disableNextBtn() ? "" : "cursor-pointer")
           }>

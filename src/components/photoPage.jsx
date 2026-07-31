@@ -20,6 +20,7 @@ const PhotoPage = (props) => {
     setImgIndex(prev => prev - 1)
   }
   const handleClose = () => {
+    console.log("close activated")
     setShowModal(false)
   }
 
