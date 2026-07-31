@@ -12,4 +12,10 @@
 
 div+a {
   padding: 1rem;
+  width: 90%;
+  color: white;
+  text-align: center;
+  border: black;
+  border-radius: 0.5rem;
+  background: var(--logo-color);
 }
