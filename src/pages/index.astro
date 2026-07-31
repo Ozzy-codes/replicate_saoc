@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css"
+import style from "../styles/index.module.css"
 import BaseLayer from '../Layouts/BaseLayer.astro'
 import GoogleMap from '../components/GoogleMap.astro'
 const pageTitle = "Home page"
@@ -14,48 +15,24 @@ const { data } = await response.json();
 const {Header, SecondPhoto, ThirdPhoto} = data[0]
 ---
 <BaseLayer pageTitle={pageTitle}>
-  <!-- <head> -->
-  <!--   <title>Sage & Oak Cabin</title> -->
-  <!-- </head> -->
-
-  <!-- <body> -->
-  <!--     <div className="flex flex-col"> -->
-  <!--       <main className="flex flex-col "> -->
-  <!--         WhiteTrimContainer lateralNTop -->
-  <!--           <div className="flex flex-col items-center md:h-[600px] md:flex-row md:items-stretch"> -->
-  <!--             <div className="p-4 flex flex-col justify-evenly"> -->
-  <!--               <div className="flex flex-col"> -->
   <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${Header.url}`} alt={Header.alternativeText} />
-  <h2 className="mx-4 mt-4 text-3xl">
-    Luxury Cabin With Breathtaking Views
-  </h2>
-  <p className="m-4">
-    Welcome to Sage + Oak Cabin, your very own secluded oasis with breathtaking views! This beautiful, custom-built 3000 sq foot cabin is nestled atop its own hill in the peaceful side of the Smokies, surrounded by the woods, giving you all of the privacy you will need for a relaxing retreat.
-  </p>
-  <!-- </div> -->
-  <!-- Link -->
-  <!--   to={"booking"} -->
-  <!--   className="mx-4" -->
-  <!--   Button -->
-  <!--     soft_corners -->
-  <!--     primary -->
-  <!--     className="w-full font-bold py-4 text-2xl" -->
-  BOOK NOW
-  <!--       Button -->
-  <!--     Link -->
-  <!--   </div> -->
-  <!--   <img src={} alt="Testing Img" className="w-full md:w-[60%] pt-4 md:pt-0" /> -->
-  <!-- </div> -->
-  <!-- WhiteTrimContainer -->
+  <div class={style.introCard}>
+    <div class={`${style.introText} list_spacing`}>
+      <h2 className="">
+        Luxury Cabin With Breathtaking Views
+      </h2>
+      <p className="">
+        Welcome to Sage + Oak Cabin, your very own secluded oasis with breathtaking views! This beautiful, custom-built 3000 sq foot cabin is nestled atop its own hill in the peaceful side of the Smokies, surrounded by the woods, giving you all of the privacy you will need for a relaxing retreat.
+      </p>
+    </div>
+    <a href="/booknow">BOOK NOW</a>
+  </div>
   <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${SecondPhoto.url}`} alt={SecondPhoto.alternativeText} />
   <div className="p-4">
     FeatureAccordion
   </div>
   <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${ThirdPhoto.url}`} alt={ThirdPhoto.alternativeText} />
   <GoogleMap />
-  <!--         GoogleMap -->
-  <!--     </div> -->
-  <!-- </body> -->
 
 </BaseLayer>
 
