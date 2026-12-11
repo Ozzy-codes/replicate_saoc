@@ -1,0 +1,144 @@
+/* Mobile first: full-width stacked accordion */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.item {
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  border: 1px solid var(--logo-color);
+}
+
+.heading {
+  margin: 0;
+}
+
+.trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: var(--logo-color);
+  color: white;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.trigger:hover {
+  background: var(--dry-grass);
+}
+
+.trigger:focus-visible {
+  outline: 3px solid var(--wheat);
+  outline-offset: -3px;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Height animation without measuring: grid row 0fr -> 1fr */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+  background: var(--light-wheat);
+}
+
+.panelOpen {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelContent {
+  padding: 1rem;
+  line-height: 1.6;
+}
+
+.bulletList {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 1.5rem;
+  margin-top: 0.25rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+/* Tablet */
+@media screen and (min-width: 600px) {
+  .accordion {
+    width: 90%;
+  }
+
+  .trigger {
+    padding: 1rem 1.25rem;
+    font-size: 1.375rem;
+  }
+
+  .chevron {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .panelContent {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .bulletList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop */
+@media screen and (min-width: 1024px) {
+  .accordion {
+    max-width: 900px;
+    gap: 0.75rem;
+  }
+
+  .trigger {
+    font-size: 1.5rem;
+  }
+
+  .panelContent {
+    padding: 1.5rem 2rem;
+    font-size: 1.0625rem;
+  }
+
+  .bulletList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .chevron,
+  .trigger {
+    transition: none;
+  }
+}

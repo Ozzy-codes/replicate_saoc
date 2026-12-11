@@ -2,6 +2,8 @@
 import style from "../styles/index.module.css"
 import BaseLayer from '../Layouts/BaseLayer.astro'
 import GoogleMap from '../components/GoogleMap.astro'
+import FeatureAccordion from '../components/FeatureAccordion.jsx'
+import { featureItems } from '../data/featureAccordionData.js'
 const pageTitle = "Home page"
 
 const fetchOptions = {
@@ -27,9 +29,7 @@ const {Header, SecondPhoto, ThirdPhoto} = data[0]
     <a href="/booknow">BOOK NOW</a>
   </div>
   <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${SecondPhoto.url}`} alt={SecondPhoto.alternativeText} />
-  <div className="p-4">
-    FeatureAccordion
-  </div>
+  <FeatureAccordion client:visible items={featureItems} defaultOpen={0} />
   <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${ThirdPhoto.url}`} alt={ThirdPhoto.alternativeText} />
   <GoogleMap />
 
