@@ -6,6 +6,8 @@ import style from "../styles/featureAccordion.module.css"
  * props.items: [{ id, label, bulletPointList, content: [{ title, description }] }]
  * props.defaultOpen: index of the panel open on first render (-1 = all closed)
  * props.class: extra class for the wrapper
+ * props.idPrefix: unique prefix for element ids when several accordions share a page
+ * A subsection's title is optional; when omitted only its description is shown.
  */
 function FeatureAccordion(props) {
   const [expandedIndex, setExpandedIndex] = createSignal(props.defaultOpen ?? -1)
@@ -19,8 +21,9 @@ function FeatureAccordion(props) {
       <For each={props.items}>
         {(item, index) => {
           const isExpanded = () => expandedIndex() === index()
-          const headerId = `accordion-header-${item.id}`
-          const panelId = `accordion-panel-${item.id}`
+          const prefix = props.idPrefix ?? "accordion"
+          const headerId = `${prefix}-header-${item.id}`
+          const panelId = `${prefix}-panel-${item.id}`
 
           return (
             <div class={style.item}>
@@ -60,15 +63,20 @@ function FeatureAccordion(props) {
                           when={item.bulletPointList}
                           fallback={
                             <p>
-                              <b>{subSection.title}:</b> {subSection.description}
+                              <Show when={subSection.title}>
+                                <b>{subSection.title}:</b>{" "}
+                              </Show>
+                              {subSection.description.trim()}
                             </p>
                           }
                         >
                           <div>
-                            <b>{subSection.title}:</b>
+                            <Show when={subSection.title}>
+                              <b>{subSection.title}:</b>
+                            </Show>
                             <ul class={style.bulletList}>
                               <For each={subSection.description}>
-                                {(point) => <li>{point}</li>}
+                                {(point) => <li>{point.trim()}</li>}
                               </For>
                             </ul>
                           </div>

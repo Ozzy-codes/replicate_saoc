@@ -1,0 +1,44 @@
+---
+import BaseLayer from "../Layouts/BaseLayer.astro"
+import FeatureAccordion from "../components/FeatureAccordion.jsx"
+import { items } from "../data/accordionData"
+import style from "../styles/faq.module.css"
+const pageTitle = "FAQ"
+
+const slugify = (text) =>
+  text.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")
+
+// Each top-level group becomes a page section; each of its topics becomes
+// its own collapsible row so long sections stay scannable.
+const sections = items.map((group) => ({
+  id: slugify(group.label),
+  label: group.label,
+  items: group.content.map((topic) => ({
+    id: slugify(topic.title),
+    label: topic.title.trim(),
+    bulletPointList: group.bulletPointList,
+    content: [{ description: topic.description }],
+  })),
+}))
+---
+<BaseLayer pageTitle={pageTitle}>
+  <main class={style.page}>
+    <h1>Frequently Asked Questions</h1>
+    <p class={style.intro}>
+      Everything you need to know before your stay at Sage + Oak Cabin.
+    </p>
+
+    <nav class={style.jumpLinks} aria-label="FAQ sections">
+      {sections.map((section) => (
+        <a href={`#${section.id}`}>{section.label}</a>
+      ))}
+    </nav>
+
+    {sections.map((section) => (
+      <section id={section.id} class={style.section} aria-labelledby={`${section.id}-title`}>
+        <h2 id={`${section.id}-title`} class={style.sectionTitle}>{section.label}</h2>
+        <FeatureAccordion client:visible items={section.items} idPrefix={section.id} />
+      </section>
+    ))}
+  </main>
+</BaseLayer>
