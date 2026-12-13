@@ -73,11 +73,14 @@ h1 {
 
 /* Page content container: full-bleed on phones, centered and padded above */
 .page {
-  flex: 1 0 auto;
-  width: 100%;
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+				display: flex;
+				flex-direction: column;
+				justify-content: space-evenly;
+				flex: 1 0 auto;
+				width: 100%;
+				max-width: var(--content-max);
+				margin-inline: auto;
+				padding-inline: var(--gutter);
 }
 
 .page > h1 {
