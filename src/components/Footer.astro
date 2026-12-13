@@ -50,7 +50,19 @@ const phoneNumber = "865-484-6066"
     align-items: center;
   }
   img[id="logo"]{
-    width: 50vw;
+    width: clamp(10rem, 45vw, 18rem);
+  }
+  @media screen and (min-width: 768px) {
+    footer {
+      flex-direction: row;
+      gap: 3rem;
+      padding: 2rem var(--gutter);
+    }
+  }
+  @media screen and (max-height: 600px) {
+    img[id="logo"]{
+      width: 10rem;
+    }
   }
   p[id="icons"] {
     width: 100%;

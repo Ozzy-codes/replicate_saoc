@@ -16,13 +16,9 @@ function Header() {
     <header class={style.header}>
       <div class={style.div} ref={div}>
         <HamburgerMenu isOpen={isOpen()} setIsOpen={setIsOpen} />
-        <h1 class="title md:text-[5rem] ">
-          <span>
-            Sage+Oak
-          </span>
-          <span class="pl-4 md:pl-8">
-            Cabin
-          </span>
+        <h1 class={`title ${style.brand}`}>
+          <span>Sage+Oak</span>
+          <span>Cabin</span>
         </h1>
       </div>
 

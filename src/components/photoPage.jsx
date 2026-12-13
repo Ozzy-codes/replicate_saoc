@@ -1,4 +1,4 @@
-import { createSignal, Show, } from "solid-js"
+import { createSignal, For, Show } from "solid-js"
 import style from "../styles/photoPage.module.css"
 import Modal from "./Modal";
 
@@ -24,62 +24,30 @@ const PhotoPage = (props) => {
     setShowModal(false)
   }
 
-  const imgArray = library()
-  const imgList1 = []
-  const imgList2 = []
-
   const handleClick = (index) => {
-    console.log("I'm clicked!")
     findImgIndex(index)
   }
 
-  for (let index = 0; index < imgArray?.length; index++) {
-    const { width, height, url, alternativeText } = imgArray[index]
-    if (index % 2 === 0) {
-      imgList1.push(
-        <button
-          class={style.button}
-          key={index}
-          onClick={() => handleClick(index)}
-        >
-          <img
-            src={`${import.meta.env.PUBLIC_STRAPI_URL}${url}`}
-            alt={alternativeText}
-            width={width}
-            height={height}
-            class={style.img}
-          />
-        </button>
-      )
-    } else {
-      imgList2.push(
-        <button
-          class={style.button}
-          key={index}
-          onClick={() => handleClick(index)}
-        >
-          <img
-            src={`${import.meta.env.PUBLIC_STRAPI_URL}${url}`}
-            alt={alternativeText}
-            width={width}
-            height={height}
-            class={style.img}
-          />
-        </button>
-      )
-    }
-  }
   return (
     <div>
-      <div class="p-4 bg-white ">
-        <div class={style.column_container}>
-          <div class={style.column}>
-            {imgList1}
-          </div>
-          <div class={style.column}>
-            {imgList2}
-          </div>
-        </div>
+      <div class={style.gallery}>
+        <For each={library()}>
+          {({ width, height, url, alternativeText }, index) => (
+            <button
+              class={style.button}
+              onClick={() => handleClick(index())}
+            >
+              <img
+                src={`${import.meta.env.PUBLIC_STRAPI_URL}${url}`}
+                alt={alternativeText}
+                width={width}
+                height={height}
+                loading="lazy"
+                class={style.img}
+              />
+            </button>
+          )}
+        </For>
       </div>
       <Show when={showModal()}>
         <Modal

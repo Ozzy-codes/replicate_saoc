@@ -22,7 +22,7 @@ const sections = items.map((group) => ({
 }))
 ---
 <BaseLayer pageTitle={pageTitle}>
-  <main class={style.page}>
+  <div class={style.page}>
     <h1>Frequently Asked Questions</h1>
     <p class={style.intro}>
       Everything you need to know before your stay at Sage + Oak Cabin.
@@ -40,5 +40,5 @@ const sections = items.map((group) => ({
         <FeatureAccordion client:visible items={section.items} idPrefix={section.id} />
       </section>
     ))}
-  </main>
+  </div>
 </BaseLayer>

@@ -14,16 +14,50 @@
   --logo-color: #788068;
   --light-logo: #788068ba;
   --dry-grass: #454900;
+
+  /* Layout tokens (breakpoints: 768px tablet, 1280px desktop) */
+  --content-max: 1200px;
+  --text-max: 70ch;
+  --gutter: 0rem;
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  :root {
+    --gutter: 2rem;
+  }
 }
 
 html {
   height: -webkit-fill-available;
-  font-size: 1rem;
+  font-size: 100%;
+}
+
+/* Slightly larger base text on tablets and desktops; rem units scale with it */
+@media screen and (min-width: 768px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  html {
+    font-size: 112.5%;
+  }
 }
 
 body {
   /* color: rgb(5, 46, 22); */
   /* background-color: var(--stone-100); */
+  /* Keep the footer at the bottom on pages shorter than the screen */
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   overflow: hidden auto;
   font-family: "Playfair Display", serif;
   padding: 0.5rem;
@@ -35,6 +69,26 @@ img {
 
 h1 {
   padding: 0.5rem 0;
+}
+
+/* Page content container: full-bleed on phones, centered and padded above */
+.page {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.page > h1 {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  padding: 1rem 0 0.75rem;
+}
+
+/* Embedded OwnerRez widgets fill the container */
+.ownerrez-widget,
+.ownerrez-widget iframe {
+  width: 100%;
 }
 
 #modalButton {

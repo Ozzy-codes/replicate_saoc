@@ -21,6 +21,7 @@
   }
 
   .div {
+    padding: 1.25rem 0 1.5rem;
     z-index: 10;
     background: var(--logo-color);
     color: white;
@@ -41,4 +42,48 @@
     left: 0;
     opacity: 100;
     visibility: visible;
+  }
+
+  /* Logo wordmark: words spaced apart and scaled with the viewport */
+  .brand {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.75em;
+    padding: 0;
+    font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .nav a {
+    font-size: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    text-decoration: none;
+  }
+
+  .nav a:hover,
+  .nav a:focus-visible {
+    text-decoration: underline;
+  }
+
+  /* Short screens (phones/tablets in landscape): compact header so it
+     doesn't eat the viewport while sticky */
+  @media screen and (orientation: landscape) and (max-height: 900px) {
+    .div {
+      padding: 0.75rem 0 1rem;
+    }
+
+    .brand {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media screen and (max-height: 600px) {
+    .div {
+      padding: 0.25rem 0 0.75rem;
+    }
+
+    .brand {
+      font-size: 2rem;
+    }
   }

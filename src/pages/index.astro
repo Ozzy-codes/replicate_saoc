@@ -16,27 +16,21 @@ const { data } = await response.json();
 const {Header, SecondPhoto, ThirdPhoto} = data[0]
 ---
 <BaseLayer pageTitle={pageTitle}>
-  <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${Header.url}`} alt={Header.alternativeText} />
+  <img class={style.photo} src={`${import.meta.env.PUBLIC_STRAPI_URL}${Header.url}`} alt={Header.alternativeText} />
   <div class={style.introCard}>
     <div class={`${style.introText} list_spacing`}>
-      <h2 className="">
+      <h2>
         Luxury Cabin With Breathtaking Views
       </h2>
-      <p className="">
+      <p>
         Welcome to Sage + Oak Cabin, your very own secluded oasis with breathtaking views! This beautiful, custom-built 3000 sq foot cabin is nestled atop its own hill in the peaceful side of the Smokies, surrounded by the woods, giving you all of the privacy you will need for a relaxing retreat.
       </p>
     </div>
-    <a href="/booknow">BOOK NOW</a>
+    <a class={style.bookBtn} href="/booknow">BOOK NOW</a>
   </div>
-  <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${SecondPhoto.url}`} alt={SecondPhoto.alternativeText} />
+  <img class={style.photo} src={`${import.meta.env.PUBLIC_STRAPI_URL}${SecondPhoto.url}`} alt={SecondPhoto.alternativeText} />
   <FeatureAccordion client:visible items={featureItems} defaultOpen={0} />
-  <img src={`${import.meta.env.PUBLIC_STRAPI_URL}${ThirdPhoto.url}`} alt={ThirdPhoto.alternativeText} />
+  <img class={style.photo} src={`${import.meta.env.PUBLIC_STRAPI_URL}${ThirdPhoto.url}`} alt={ThirdPhoto.alternativeText} />
   <GoogleMap />
 
 </BaseLayer>
-
-<style>
-img {
-  padding: .5rem 0;
-}
-</style>
