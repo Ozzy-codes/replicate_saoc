@@ -5,7 +5,7 @@ import style from "../styles/header.module.css"
 import hamburgerStyle from "../styles/hamburger.module.css"
 
 // Keep in sync with the desktop media query in header.module.css
-const DESKTOP_QUERY = "(min-width: 1033px)"
+const DESKTOP_QUERY = "(min-width: 1032px)"
 
 function Header() {
   const [isOpen, setIsOpen] = createSignal(false)
@@ -33,11 +33,11 @@ function Header() {
   return (
     <header class={style.header}>
       <div class={style.div} ref={div}>
-        <HamburgerMenu isOpen={isOpen()} setIsOpen={setIsOpen} />
         <h1 class={`title ${style.brand}`}>
           <span>Sage+Oak</span>
           <span>Cabin</span>
         </h1>
+        <HamburgerMenu isOpen={isOpen()} setIsOpen={setIsOpen} />
       </div>
 
       <nav class={`${style.nav} ${(isOpen() ? style.open : " ")}`} ref={nav}>

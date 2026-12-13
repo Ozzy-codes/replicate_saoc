@@ -6,6 +6,9 @@
   align-items: center;
   position: relative;
   font-size: 1rem;
+  /* Offset the tap-target padding so the bars line up with the header edge */
+  margin-right: -1rem;
+  cursor: pointer;
 }
 
 .bar_base {

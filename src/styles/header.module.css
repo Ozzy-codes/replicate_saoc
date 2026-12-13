@@ -20,8 +20,11 @@
     top: 0;
   }
 
+  /* Title left, hamburger right; side padding matches the desktop header */
   .div {
-    padding: 1.25rem 0 1.5rem;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1rem 1.5rem;
     z-index: 10;
     background: var(--logo-color);
     color: white;
@@ -48,13 +51,17 @@
   /* Logo wordmark: words spaced apart and scaled with the viewport */
   .brand {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 0.75em;
+    justify-content: flex-start;
     padding: 0;
     font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
     font-weight: 400;
     line-height: 1.5;
+  }
+
+  @media screen and (min-width: 768px) {
+    .div {
+      padding-inline: 2rem;
+    }
   }
 
   .nav a {
@@ -71,7 +78,7 @@
      doesn't eat the viewport while sticky */
   @media screen and (orientation: landscape) and (max-height: 900px) {
     .div {
-      padding: 0.75rem 0 1rem;
+      padding-block: 0.75rem 1rem;
     }
 
     .brand {
@@ -81,7 +88,7 @@
 
   @media screen and (max-height: 600px) {
     .div {
-      padding: 0.25rem 0 0.75rem;
+      padding-block: 0.25rem 0.75rem;
     }
 
     .brand {
@@ -104,6 +111,7 @@
 
     .div {
       justify-content: flex-start;
+      padding-inline: 0;
     }
 
     .nav,
